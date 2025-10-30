@@ -1,5 +1,10 @@
 import 'package:flutter/material.dart';
-import 'login_page.dart';
+import 'src/login_page.dart';
+import 'src/dashboard_page.dart';
+import 'src/orders_page.dart';
+import 'src/inventory_page.dart';
+import 'src/reports_page.dart';
+import 'src/customers_page.dart';
 
 void main() {
   runApp(const KibouApp());
@@ -31,7 +36,15 @@ class KibouApp extends StatelessWidget {
           elevation: 4,
         ),
       ),
-      home: const LoginPage(),
+      initialRoute: '/login',
+      routes: {
+        '/login': (context) => const LoginPage(),
+        '/dashboard': (context) => const DashboardPage(),
+        '/orders': (context) => const OrdersPage(),
+        '/inventory': (context) => const InventoryPage(),
+        '/reports': (context) => const ReportsPage(),
+        '/customers': (context) => const CustomersPage(),
+      },
     );
   }
 }
